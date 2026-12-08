@@ -52,17 +52,17 @@ export function PurchasePanel({ product, variants, wa, site, updated, stale }: {
   return (
     <div className="grid gap-10 lg:grid-cols-2">
       <div>
-        <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-sand">
+        <div className="overflow-hidden rounded-3xl bg-sand">
           {images[gallery] && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={images[gallery]} alt={product.name} className="h-full w-full object-cover" />
+            <img src={images[gallery]} alt={product.name} className="block h-auto w-full" />
           )}
         </div>
         {images.length > 1 && (
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {images.map((src, i) => (
               <button key={src + i} onClick={() => setGallery(i)} aria-label={`Foto ${i + 1}`}
-                className={`h-20 w-16 flex-none overflow-hidden rounded-xl border-2 ${i === gallery ? "border-brand" : "border-transparent"}`}>
+                className={`h-[4.5rem] w-[4.5rem] flex-none overflow-hidden rounded-xl border-2 ${i === gallery ? "border-brand" : "border-transparent"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={thumb(src)} alt="" className="h-full w-full object-cover" />
               </button>

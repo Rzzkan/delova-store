@@ -19,7 +19,7 @@ export function CartView() {
       <ul className="divide-y divide-sand">
         {items.map((i) => (
           <li key={i.key} className="flex gap-4 py-5">
-            <Link href={`/produk/${i.slug}`} className="h-28 w-24 flex-none overflow-hidden rounded-xl bg-sand">
+            <Link href={`/produk/${i.slug}`} className="h-24 w-24 flex-none overflow-hidden rounded-xl bg-sand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {i.image && <img src={thumb(i.image)} alt={i.name} className="h-full w-full object-cover" />}
             </Link>

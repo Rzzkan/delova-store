@@ -20,6 +20,11 @@ export function thumb(url: string): string {
   return url;
 }
 
+/** Gambar kartu produk: ukuran penuh (bukan _tn 280px) agar tidak pecah di layar retina; dimuat lazy. */
+export function cardImg(url: string): string {
+  return url.endsWith("_tn") ? url.slice(0, -3) : url;
+}
+
 export const compact = (n: number) =>
   n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".0", "")}rb` : String(n);
 

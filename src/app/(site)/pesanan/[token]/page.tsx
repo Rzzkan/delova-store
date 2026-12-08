@@ -43,7 +43,7 @@ export default async function OrderPage({ params }: { params: P }) {
       <ul className="mt-8 divide-y divide-sand rounded-3xl border border-sand bg-white">
         {o.lines.map((l, i) => (
           <li key={i} className="flex gap-4 p-5">
-            <Link href={`/produk/${l.slug}`} className="h-32 w-24 flex-none overflow-hidden rounded-xl bg-sand">
+            <Link href={`/produk/${l.slug}`} className="h-24 w-24 flex-none overflow-hidden rounded-xl bg-sand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {l.image && <img src={l.image} alt={l.name} className="h-full w-full object-cover" />}
             </Link>

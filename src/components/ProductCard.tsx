@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import { compact, discountPct, idr, thumb } from "@/lib/format";
+import { cardImg, compact, discountPct, idr } from "@/lib/format";
 import { categoryLabel } from "@/lib/categories";
 
 export function ProductCard({ p }: { p: Product }) {
@@ -9,14 +9,14 @@ export function ProductCard({ p }: { p: Product }) {
   const [a, b] = p.images;
   return (
     <Link href={`/produk/${p.slug}`} className="group product-card block">
-      <div className="pc-img relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
+      <div className="pc-img relative aspect-square overflow-hidden rounded-2xl bg-sand">
         {a && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb(a)} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition duration-500 ${b ? "group-hover:opacity-0" : "group-hover:scale-105"} ${soldOut ? "grayscale" : ""}`} />
+          <img src={cardImg(a)} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition duration-500 ${b ? "group-hover:opacity-0" : "group-hover:scale-105"} ${soldOut ? "grayscale" : ""}`} />
         )}
         {b && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb(b)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100" />
+          <img src={cardImg(b)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100" />
         )}
         {pct > 0 && !soldOut && <span className="pc-badge absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-cream">-{pct}%</span>}
         {soldOut && <span className="absolute inset-x-0 bottom-0 bg-ink/70 py-2 text-center text-xs tracking-widest text-cream">STOK HABIS</span>}

@@ -42,6 +42,7 @@ export async function BrandHome({ brand }: { brand: BrandSlug }) {
   const { items: posts } = await listPosts({ brand, limit: 3 });
   const shopeeUrl = home.shopeeUrls[brand] || b.shopeeUrl;
   const hero = brand === "wardrobe" ? home.hero : b.hero;
+  const customHero = !!(brand === "wardrobe" ? home.hero.image : home.brandHeroes[brand]);
   const heroImg = (brand === "wardrobe" ? home.hero.image : home.brandHeroes[brand]) || featured.items[0]?.images[0] || best.items[0]?.images[0];
   const cats = CATEGORIES.filter((c) => b.categories.includes(c.slug) && (counts[c.slug] ?? 0) > 0);
   const catImages = await Promise.all(
@@ -64,7 +65,7 @@ export async function BrandHome({ brand }: { brand: BrandSlug }) {
           </div>
           <div className="relative mx-auto w-full max-w-md">
             <div className="hero-ring absolute -inset-3 rounded-[2.5rem] border-2 border-accent/60" aria-hidden />
-            <div className="hero-media aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand shadow-2xl shadow-brand/10">
+            <div className={`hero-media ${customHero ? "aspect-[4/5]" : "aspect-square"} overflow-hidden rounded-[2rem] bg-sand shadow-2xl shadow-brand/10`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {heroImg && <img src={heroImg} alt={`Koleksi unggulan ${b.name}`} className="h-full w-full object-cover" />}
             </div>
@@ -93,7 +94,7 @@ export async function BrandHome({ brand }: { brand: BrandSlug }) {
           <div className="mb-8 text-center"><p className="eyebrow">Jelajahi</p><h2 className="mt-2 text-3xl md:text-4xl">Belanja per Kategori</h2></div>
           <div className={`mx-auto grid grid-cols-2 gap-4 ${cats.length >= 4 ? "md:grid-cols-4 max-w-6xl" : cats.length === 3 ? "md:grid-cols-3 max-w-4xl" : "md:grid-cols-2 max-w-4xl"}`}>
             {cats.map((c, i) => (
-              <Link key={c.slug} href={`/produk?brand=${brand}&kategori=${c.slug}`} className="group relative aspect-[3/4] overflow-hidden rounded-3xl bg-sand">
+              <Link key={c.slug} href={`/produk?brand=${brand}&kategori=${c.slug}`} className="group relative aspect-square overflow-hidden rounded-3xl bg-sand">
                 {catImages[i] && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={thumb(catImages[i]!)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
